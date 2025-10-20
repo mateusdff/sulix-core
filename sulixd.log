@@ -1,0 +1,22 @@
+nohup: ignoring input
+🚀 Sulix Node iniciando...
+⛏️  Bloco minerado! Index:0 Hash:000009d1ff2d62460af2d334cc6ef58f6e3a7f4660bab1b4ce162677aa72a4eb Nonce:44939
+fatal error: all goroutines are asleep - deadlock!
+
+goroutine 1 [sync.Mutex.Lock]:
+internal/sync.runtime_SemacquireMutex(0x78ca2d8108?, 0x60?, 0x4000080008?)
+	/data/data/com.termux/files/usr/lib/go/src/runtime/sema.go:95 +0x28
+internal/sync.(*Mutex).lockSlow(0x78ca28c8d8)
+	/data/data/com.termux/files/usr/lib/go/src/internal/sync/mutex.go:149 +0x170
+internal/sync.(*Mutex).Lock(...)
+	/data/data/com.termux/files/usr/lib/go/src/internal/sync/mutex.go:70
+sync.(*Mutex).Lock(...)
+	/data/data/com.termux/files/usr/lib/go/src/sync/mutex.go:46
+sulix/core/blockchain.saveToDisk()
+	/data/data/com.termux/files/home/sulix/core/blockchain/blockchain.go:52 +0x78
+sulix/core/blockchain.AdicionarBloco({0x0, {0xc235cbf21e2f55ef, 0xaa450, 0x78ca264f00}, {0x78c9e8cd09, 0x13}, {0x0, 0x0}, {0x400025ab40, 0x40}, ...})
+	/data/data/com.termux/files/home/sulix/core/blockchain/blockchain.go:102 +0x174
+sulix/core/blockchain.InitFromDiskOrGenesis(0x4)
+	/data/data/com.termux/files/home/sulix/core/blockchain/blockchain.go:129 +0xec
+main.main()
+	/data/data/com.termux/files/home/sulix/cmd/sulixd/main.go:32 +0x288
