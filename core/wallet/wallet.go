@@ -4,42 +4,22 @@ import (
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/rand"
-	"crypto/sha256"
+	"crypto/x509"
 	"encoding/hex"
 	"fmt"
+	"os"
 )
 
-// Estrutura da carteira Sulix
-type Wallet struct {
-	PrivateKey *ecdsa.PrivateKey
-	PublicKey  []byte
-	Address    string
-}
+func CriarCarteira() {
+	privKey, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	privBytes, _ := x509.MarshalECPrivateKey(privKey)
+	pubBytes, _ := x509.MarshalPKIXPublicKey(&privKey.PublicKey)
 
-// Cria uma nova carteira
-func NewWallet() *Wallet {
-	private, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	pubKey := append(private.PublicKey.X.Bytes(), private.PublicKey.Y.Bytes()...)
+	privHex := hex.EncodeToString(privBytes)
+	pubHex := hex.EncodeToString(pubBytes)
 
-	address := GenerateAddress(pubKey)
+	os.WriteFile("wallet.txt", []byte(fmt.Sprintf("PRIVATE_KEY=%s\nPUBLIC_KEY=%s", privHex, pubHex)), 0600)
 
-	return &Wallet{
-		PrivateKey: private,
-		PublicKey:  pubKey,
-		Address:    address,
-	}
-}
-
-// Gera o endereço Sulix (hash da chave pública)
-func GenerateAddress(pubKey []byte) string {
-	hash := sha256.Sum256(pubKey)
-	return "SLX" + hex.EncodeToString(hash[:])[:30]
-}
-
-// Exibe informações da carteira
-func (w *Wallet) Print() {
-	fmt.Println("🔐 Carteira Sulix criada!")
-	fmt.Printf("Endereço: %s\n", w.Address)
-	fmt.Printf("Chave pública: %x\n", w.PublicKey)
-	fmt.Printf("Chave privada: %x\n", w.PrivateKey.D.Bytes())
+	fmt.Println("🔐 Carteira criada com sucesso!")
+	fmt.Println("📄 Chave privada e pública salvas em wallet.txt")
 }

@@ -1,22 +1,26 @@
 package main
 
 import (
-    "fmt"
-    "sulix/core/blockchain"
+	"fmt"
+	"time"
+
+	"sulix/core/blockchain"
+	"sulix/core/wallet"
 )
 
 func main() {
-    fmt.Println("🚀 Sulix Node iniciando...")
+	fmt.Println("🚀 Iniciando Node Sulix...")
+	wallet.CriarCarteira()
 
-    // Gera bloco gênese
-    genesis := blockchain.CriarBloco("Sulix Genesis Block")
-    blockchain.AdicionarBloco(genesis)
+	bc := blockchain.CriarBlockchainInicial()
 
-    fmt.Println("⛓️  Bloco gênese criado:", genesis)
+	for i := 1; i <= 10; i++ {
+		bc.AdicionarBloco(fmt.Sprintf("Transação %d", i))
+		time.Sleep(2 * time.Second)
+	}
 
-    // Simula mineração contínua
-    for i := 1; ; i++ {
-        bloco := blockchain.CriarBloco(fmt.Sprintf("Transação de exemplo %d", i))
-        blockchain.AdicionarBloco(bloco)
-    }
+	fmt.Println("\n📜 Blockchain Sulix:")
+	for _, bloco := range bc.Blocos {
+		fmt.Printf("Bloco %d | Hash: %s | Dados: %s\n", bloco.Index, bloco.Hash[:12], bloco.Dados)
+	}
 }
